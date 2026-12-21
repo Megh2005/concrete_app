@@ -19,27 +19,24 @@ st.markdown(
     """
     <style>
     :root {
-        --ink: #172b4d;
-        --muted: #64748b;
-        --line: #e2e8f0;
-        --surface: #ffffff;
-        --canvas: #f5f7fb;
-        --accent: #2457a7;
+        --dashboard-border: rgba(127, 127, 127, 0.4);
+        --dashboard-card: rgba(127, 127, 127, 0.07);
+        --dashboard-accent: #2457a7;
     }
     .stApp {
-        background: var(--canvas);
-        color: var(--ink);
+        background: transparent !important;
+        color: inherit !important;
     }
     [data-testid="stHeader"] {
-        background: rgba(245, 247, 251, 0.88);
+        background: transparent !important;
     }
     [data-testid="stSidebar"] {
-        background: var(--surface);
-        border-right: 1px solid var(--line);
+        background: transparent !important;
+        border-right: 1px solid var(--dashboard-border);
     }
     [data-testid="stSidebar"] h2,
     [data-testid="stSidebar"] h3 {
-        color: var(--ink);
+        color: inherit;
         letter-spacing: -0.02em;
     }
     .block-container {
@@ -48,15 +45,16 @@ st.markdown(
         padding-bottom: 3rem;
     }
     .eyebrow {
-        color: var(--accent);
+        color: inherit;
         font-size: 0.76rem;
         font-weight: 750;
         letter-spacing: 0.12em;
         margin: 0 0 0.55rem 0;
+        opacity: 0.78;
         text-transform: uppercase;
     }
     .hero-title {
-        color: var(--ink);
+        color: inherit;
         font-size: clamp(2rem, 3.2vw, 2.85rem);
         font-weight: 750;
         letter-spacing: -0.045em;
@@ -64,42 +62,46 @@ st.markdown(
         margin: 0;
     }
     .hero-copy {
-        color: var(--muted);
+        color: inherit;
         font-size: 1.02rem;
         line-height: 1.6;
         margin: 0.8rem 0 1.8rem 0;
+        opacity: 0.78;
         max-width: 760px;
     }
     .section-heading {
-        color: var(--ink);
+        color: inherit;
         font-size: 1.18rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         margin: 0 0 0.15rem 0;
     }
     .section-copy {
-        color: var(--muted);
+        color: inherit;
         font-size: 0.9rem;
         margin: 0 0 1rem 0;
+        opacity: 0.76;
     }
     .metric-card {
-        background: var(--surface);
-        border: 1px solid var(--line);
+        background: var(--dashboard-card);
+        border: 1px solid var(--dashboard-border);
         border-radius: 14px;
-        box-shadow: 0 3px 12px rgba(23, 43, 77, 0.045);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+        color: inherit;
         height: 100%;
         min-height: 116px;
         padding: 1rem 1.1rem;
     }
     .metric-label {
-        color: var(--muted);
+        color: inherit;
         font-size: 0.79rem;
         font-weight: 650;
         line-height: 1.4;
         margin: 0 0 0.72rem 0;
+        opacity: 0.76;
     }
     .metric-value {
-        color: var(--ink);
+        color: inherit;
         font-size: clamp(1.3rem, 2vw, 1.8rem);
         font-weight: 750;
         letter-spacing: -0.035em;
@@ -116,19 +118,22 @@ st.markdown(
         padding: 1.1rem 1.25rem;
     }
     .status-banner.pass {
-        background: #ecfdf3;
-        border-color: #86efac;
-        color: #166534;
+        background: rgba(22, 163, 74, 0.12);
+        border-color: rgba(22, 163, 74, 0.55);
+        border-left: 6px solid #16a34a;
+        color: inherit;
     }
     .status-banner.borderline {
-        background: #fffbeb;
-        border-color: #fcd34d;
-        color: #92400e;
+        background: rgba(202, 138, 4, 0.13);
+        border-color: rgba(202, 138, 4, 0.58);
+        border-left: 6px solid #ca8a04;
+        color: inherit;
     }
     .status-banner.fail {
-        background: #fef2f2;
-        border-color: #fca5a5;
-        color: #991b1b;
+        background: rgba(220, 38, 38, 0.12);
+        border-color: rgba(220, 38, 38, 0.55);
+        border-left: 6px solid #dc2626;
+        color: inherit;
     }
     .status-title {
         font-size: 1rem;
@@ -142,32 +147,80 @@ st.markdown(
         margin: 0;
     }
     [data-testid="stVerticalBlockBorderWrapper"] {
-        background: var(--surface);
-        border-color: var(--line);
+        background: transparent !important;
+        border-color: var(--dashboard-border);
         border-radius: 14px;
-        box-shadow: 0 3px 12px rgba(23, 43, 77, 0.045);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
     }
-    div.stButton > button[kind="primary"],
-    div[data-testid="stFormSubmitButton"] > button {
-        background: var(--accent);
-        border: 0;
+    button[data-testid="stBaseButton-primaryFormSubmit"],
+    [data-testid="stFormSubmitButton"] button {
+        background: var(--dashboard-accent) !important;
+        border: 1px solid var(--dashboard-accent) !important;
         border-radius: 10px;
+        color: #ffffff !important;
         font-weight: 700;
         min-height: 2.9rem;
     }
-    div.stButton > button[kind="primary"]:hover,
-    div[data-testid="stFormSubmitButton"] > button:hover {
-        background: #1d4789;
-        border: 0;
-        color: #fff;
+    button[data-testid="stBaseButton-primaryFormSubmit"] p,
+    [data-testid="stFormSubmitButton"] button p {
+        color: #ffffff !important;
+    }
+    button[data-testid="stBaseButton-primaryFormSubmit"]:hover,
+    [data-testid="stFormSubmitButton"] button:hover {
+        background: #1d4789 !important;
+        border-color: #1d4789 !important;
+        color: #ffffff !important;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    [role="combobox"]:focus-visible,
+    [role="slider"]:focus-visible {
+        outline: 3px solid #3b82f6 !important;
+        outline-offset: 2px;
+    }
+    [data-testid="stNumberInput"] [data-baseweb="input"],
+    [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+        background: var(--dashboard-card) !important;
+        border-color: var(--dashboard-border) !important;
+        color: inherit !important;
     }
     [data-testid="stNumberInput"] input,
     [data-testid="stSelectbox"] [role="combobox"] {
-        border-radius: 8px;
+        background: transparent !important;
+        color: inherit !important;
+    }
+    [data-testid="stNumberInput"] button {
+        background: transparent !important;
+        border-color: var(--dashboard-border) !important;
+        color: inherit !important;
+    }
+    [data-testid="stNumberInput"] button svg {
+        fill: currentColor;
+    }
+    [data-testid="stNumberInput"] button:hover:not(:disabled) {
+        background: var(--dashboard-accent) !important;
+        color: #ffffff !important;
+    }
+    [data-testid="stNumberInput"] button:disabled {
+        opacity: 0.48;
+    }
+    [data-testid="stNumberInput"] [data-baseweb="input"]:focus-within,
+    [data-testid="stSelectbox"] [data-baseweb="select"]:focus-within > div {
+        border-color: var(--dashboard-accent) !important;
     }
     hr {
-        border-color: var(--line);
+        border-color: var(--dashboard-border);
         margin: 1.6rem 0;
+    }
+    @media (max-width: 760px) {
+        .block-container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        .metric-card {
+            min-height: 100px;
+            padding: 0.9rem;
+        }
     }
     </style>
     """,
@@ -256,7 +309,7 @@ with st.sidebar:
         predict_clicked = st.form_submit_button(
             "Evaluate mix reliability",
             type="primary",
-            use_container_width=True,
+            width="stretch",
         )
 
 if predict_clicked:
@@ -338,19 +391,17 @@ if predict_clicked:
         '<p class="section-copy">Dimensionless mix ratios and calibrated acceptance metrics.</p>',
         unsafe_allow_html=True,
     )
-    ratio_columns = st.columns(4)
-    with ratio_columns[0]:
-        metric_card("Water-to-Binder Ratio (dimensionless)", f"{wb_ratio:.3f}")
-    with ratio_columns[1]:
-        metric_card("Fine-to-Total Aggregate Ratio (dimensionless)", f"{fa_ratio:.3f}")
-    with ratio_columns[2]:
-        metric_card("Safety Gap (MPa)", f"{gap:+.2f} MPa")
-    with ratio_columns[3]:
-        metric_card("Interval Width (MPa)", f"{width:.2f} MPa")
-
-    margin_column = st.columns(4)
-    with margin_column[0]:
-        metric_card("CQR Margin (MPa)", f"±{q_hat:.2f} MPa")
+    ratio_columns = st.columns(3)
+    ratio_metrics = [
+        ("Water-to-Binder Ratio (dimensionless)", f"{wb_ratio:.3f}"),
+        ("Fine-to-Total Aggregate Ratio (dimensionless)", f"{fa_ratio:.3f}"),
+        ("Safety Gap (MPa)", f"{gap:+.2f} MPa"),
+        ("Interval Width (MPa)", f"{width:.2f} MPa"),
+        ("CQR Margin (MPa)", f"±{q_hat:.2f} MPa"),
+    ]
+    for index, (label, value) in enumerate(ratio_metrics):
+        with ratio_columns[index % len(ratio_columns)]:
+            metric_card(label, value)
 
     st.markdown("")
     st.markdown('<p class="section-heading">Strength interval comparison</p>', unsafe_allow_html=True)
